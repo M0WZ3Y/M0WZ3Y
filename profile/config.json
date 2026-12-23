@@ -1,0 +1,77 @@
+{
+  "username": "M0WZ3Y",
+  "name": "MOHAMMAD",
+  "role": "AI Product Builder",
+  "tagline": "power systems × machine learning",
+  "location": "Tehran, Iran",
+  "about": [
+    { "message": "build: AI products at Sharif Star", "date": "today" },
+    { "message": "learn: CS50x, Tehran edition", "date": "this month" },
+    { "message": "ship: MSc thesis on electricity price forecasting", "date": "Dec 2026" },
+    { "message": "init: EnergyMarket-PriceCast", "date": "Feb 2026" }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "python" },
+    { "name": "pandas", "icon": "pandas" },
+    { "name": "NumPy", "icon": "numpy" },
+    { "name": "SciPy", "icon": "scipy" },
+    { "name": "scikit-learn", "icon": "scikitlearn" },
+    { "name": "TensorFlow", "icon": "tensorflow" },
+    { "name": "Keras", "icon": "keras" },
+    { "name": "LightGBM", "icon": "line:tree" },
+    { "name": "Optuna", "icon": "optuna" },
+    { "name": "Streamlit", "icon": "streamlit" },
+    { "name": "Jupyter", "icon": "jupyter" },
+    { "name": "Pytest", "icon": "pytest" },
+    { "name": "LaTeX", "icon": "latex" },
+    { "name": "Apps Script", "icon": "googleappsscript" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Actions", "icon": "githubactions" }
+  ],
+  "projects": [
+    {
+      "name": "EnergyMarket-PriceCast",
+      "url": "https://github.com/M0WZ3Y/EnergyMarket-PriceCast",
+      "description": "Day-ahead electricity price forecasting for the German market. MSc thesis.",
+      "language": "Python",
+      "tags": ["forecasting", "thesis"]
+    },
+    {
+      "name": "PriceCast / models",
+      "url": "https://github.com/M0WZ3Y/EnergyMarket-PriceCast/tree/main/src/models",
+      "description": "SARIMAX, LEAR, LightGBM and LSTM behind one common interface.",
+      "language": "Python",
+      "tags": ["time-series", "deep-learning"]
+    },
+    {
+      "name": "PriceCast / features",
+      "url": "https://github.com/M0WZ3Y/EnergyMarket-PriceCast/tree/main/src/features",
+      "description": "Power-engineering features with a guard against data leakage.",
+      "language": "Python",
+      "tags": ["merit-order", "features"]
+    },
+    {
+      "name": "PriceCast / app",
+      "url": "https://github.com/M0WZ3Y/EnergyMarket-PriceCast/tree/main/app",
+      "description": "Source of the forecasting app: a Streamlit tool and a static site.",
+      "language": "Python",
+      "tags": ["streamlit", "mvp"]
+    }
+  ],
+  "links": [
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/M0WZ3Y" },
+    { "name": "LinkedIn", "icon": "line:linkedin", "url": "https://ir.linkedin.com/in/mohammad-azimpour-1a15101b9" },
+    { "name": "ORCID", "icon": "orcid", "url": "https://orcid.org/0009-0002-2273-1165" },
+    { "name": "Telegram", "icon": "telegram", "url": "https://t.me/icenacoffee" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A",
+      "levels": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B",
+      "levels": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

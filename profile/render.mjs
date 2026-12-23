@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import sharp from 'sharp';
 import * as simpleIcons from 'simple-icons';
 import subsetFont from 'subset-font';
+import { mascotArt } from './mascot.mjs';
 
 const root = new URL('./', import.meta.url);
 const cfg = JSON.parse(await readFile(new URL('config.json', root)));
@@ -61,6 +62,9 @@ const KEYFRAMES = `
 @keyframes slide{0%{opacity:0;transform:translateX(-14px)}4%,86%{opacity:1;transform:none}89%,100%{opacity:0;transform:none}}
 @keyframes grow{0%{transform:scaleY(0)}16%,86%{transform:none}89%{transform:none;opacity:1}90%,100%{opacity:0;transform:scaleY(0)}}
 @keyframes cover{0%,1%{opacity:1}4%,86%{opacity:0}90%,100%{opacity:1}}
+@keyframes crest{0%{transform:scaleY(0)}4%{transform:scaleY(1.12)}6%,34%{transform:none}37%{transform:scaleY(.45)}42%{transform:scaleY(.6)}46%{transform:scaleY(1.1)}49%,80%{transform:none}84%,100%{transform:scaleY(0)}}
+@keyframes sip{0%,11%{opacity:0;transform:none}14%,50%{opacity:1;transform:none}60%,82%{opacity:1;transform:scaleY(.6)}85%,100%{opacity:0;transform:scaleY(.6)}}
+@keyframes eye{0%,9%{opacity:0;transform:none}11%,30%{opacity:1;transform:none}31%{transform:scaleY(.1)}32%,64%{transform:none}65%{transform:scaleY(.1)}66%,82%{opacity:1;transform:none}84%,100%{opacity:0;transform:none}}
 @keyframes sweep{0%,20%{transform:translateX(-160px);opacity:1}38%{transform:translateX(960px);opacity:1}39%,100%{transform:translateX(960px);opacity:0}}`;
 
 class Card {
@@ -93,7 +97,7 @@ class Card {
     const names = [...new Set([...this.body.matchAll(/class="a (\w+) /g)].map((m) => m[1]))];
     const kf = KEYFRAMES.trim().split('\n').filter((l) => names.some((k) => l.startsWith(`@keyframes ${k}{`))).join('');
     const css = `${faces}text{font-family:JBM,ui-monospace,monospace;font-variant-ligatures:none;white-space:pre}` +
-      `.a{transform-box:fill-box;transform-origin:center}.grow{transform-origin:top}.cover,.sweep{opacity:0}` +
+      `.a{transform-box:fill-box;transform-origin:center}.grow{transform-origin:top}.crest,.sip{transform-origin:bottom}.cover,.sweep{opacity:0}` +
       `${kf}@media(prefers-reduced-motion:no-preference){.a{animation:${LOOP}s ease-out infinite both}` +
       names.map((k) => `.${k}{animation-name:${k}}`).join('') +
       [...this.delays].sort((a, b) => a - b).map((d) => `.d${d}{animation-delay:${n1(d / 25)}s}`).join('') + '}';
@@ -207,7 +211,7 @@ async function portrait() {
     return Math.min(6, Math.floor((0.85 * lin + 0.15 * rank) * 7));
   });
 }
-const face = await portrait();
+const face = cfg.portrait === 'mascot' ? Array(N * N).fill(null) : await portrait();
 // Index 0 = darkest part of the photo, 6 = brightest.
 const SHADES = {
   dark: (l) => [mix(l[0], l[1], 0.55), l[1], mix(l[1], l[2], 0.75), mix(l[2], l[3], 0.6), mix(l[3], l[4], 0.5), mix(l[4], '#ffffff', 0.3), mix(l[4], '#ffffff', 0.68)],
@@ -220,7 +224,9 @@ function header(theme) {
   const { c } = k, r = rng('header');
   // Portrait, built in ripples from the centre.
   const P = 9, px = 32, py = 30, groups = new Map();
+  const useMascot = cfg.portrait === 'mascot';
   face.forEach((v, i) => {
+    if (useMascot) v = null;
     const x = i % N, y = (i / N) | 0;
     const fill = v === null ? c.levels[0] : SHADES[theme](c.levels)[v];
     const q = rect(px + x * P, py + y * P, P - 1.5, P - 1.5, 1.8, fill, v === null && theme === 'dark' ? ' opacity=".7"' : '');
@@ -228,6 +234,7 @@ function header(theme) {
     groups.set(d, (groups.get(d) ?? '') + q);
   });
   for (const [d, q] of groups) k.add(`<g class="${k.anim('show', d)}">${q}</g>`);
+  if (useMascot) mascotArt(k, { C: P, ox: px - 3 * P, oy: py - P, view: [3, 1, 42, 40] });
   // Name on a contribution grid.
   const name = cfg.name.toUpperCase().slice(0, 8), cols = 53, rows = 9, S = 15.4, gx = 432, gy = 74;
   const start = Math.floor((cols - (name.length * 6 - 1)) / 2);
